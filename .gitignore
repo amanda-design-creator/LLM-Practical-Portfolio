@@ -16,3 +16,5 @@ Thumbs.db
 
 # LoRA training checkpoints
 Lab-04-Fine-Tune/notebooks/greenleaf_lora/checkpoint-*/
+
+rag_env/
