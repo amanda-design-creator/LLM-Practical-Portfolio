@@ -2,10 +2,10 @@
 
 ## 1. Laboratory Session
 
-Laboratory: Developing a Tiny Transformer Language Model
-Module: PUSL3205 – Large Language Models and Generative AI
-Tools and Technologies: Python, PyTorch, Jupyter Notebook and Gradio
-Dataset: TinyStories (Hugging Face)
+- **Laboratory:** Developing a Tiny Transformer Language Model
+- **Module:** PUSL3205 – Large Language Models and Generative AI
+- **Tools and Technologies:** Python, PyTorch, Jupyter Notebook and Gradio
+- **Dataset:** TinyStories (Hugging Face)
 
 ## 2. Objective
 

@@ -2,7 +2,11 @@
 
 ## 1. Laboratory Session
 
-**Topic:** Fine-Tuning a Generative Model using LoRA
+**Laboratory:** Fine-Tuning a Generative Model using LoRA  
+**Module:** PUSL3205 – Large Language Models and Generative AI  
+**Tools and Technologies:** Python, PyTorch, Hugging Face Transformers, Datasets, PEFT, TRL and Jupyter Notebook  
+**Pretrained Model:** SmolLM2-360M-Instruct  
+**Fine-Tuning Method:** Low-Rank Adaptation (LoRA)
 
 ## 2. Objective
 
@@ -12,21 +16,20 @@ This practical also helped me understand how to prepare a custom dataset, config
 
 ## 3. Tasks and Implementation
 
-The practical was completed using Python, PyTorch, Hugging Face Transformers, Datasets, PEFT and TRL.
+The practical was completed using Python and the Hugging Face libraries in a Jupyter Notebook.
 
-The main tasks completed were:
+The following tasks were carried out:
 
 **1. Environment Setup**
-- Installed and configured the required Python libraries.
-- Checked the available hardware and confirmed that the model would run using the CPU.
+- Installed the required Python libraries.
+- Checked hardware availability and used the CPU for training.
 
 **2. Creating a Custom Dataset**
-- Created a dataset for GreenLeaf Plant Care containing 36 question-and-answer pairs.
+- Created a dataset containing 36 question-and-answer pairs for GreenLeaf Plant Care.
 - Included information about plant recommendations, product prices, shop details, delivery services and basic plant care.
 
 **3. Loading the Pretrained Model**
-- Loaded the `HuggingFaceTB/SmolLM2-360M-Instruct` model.
-- Loaded the model and tokenizer using Hugging Face Transformers.
+- Loaded the `HuggingFaceTB/SmolLM2-360M-Instruct` model and its tokenizer using Hugging Face Transformers.
 
 **4. Preparing the Dataset**
 - Converted the question-and-answer pairs into the model's chat format using the tokenizer's chat template.
@@ -34,32 +37,39 @@ The main tasks completed were:
 **5. Configuring LoRA**
 - Applied LoRA to the attention projection layers.
 - Used a rank of 8, alpha of 16 and dropout of 0.05.
-- Only approximately 0.45% of the model parameters were trainable.
+- Approximately 0.45% of the model parameters were trainable.
 
 **6. Fine-Tuning the Model**
 - Used the `SFTTrainer` from the TRL library.
 - Trained the model for 3 epochs with a learning rate of 0.0002.
-- Used a batch size of 1 and gradient accumulation of 4 steps.
+- Used a per-device batch size of 2 and gradient accumulation of 4 steps.
 
 **7. Saving the Adapter**
 - Saved the fine-tuned LoRA adapter and tokenizer.
-- Verified that the required adapter and tokenizer files were saved successfully.
+- Verified that the adapter and tokenizer files were saved successfully.
 
 **8. Testing the Models**
 - Prepared five questions related to GreenLeaf Plant Care.
-- Tested the original model before applying the adapter.
-- Tested the fine-tuned model using the same questions.
-- Compared both sets of responses to observe the changes after fine-tuning.
+- Tested the original pretrained model.
+- Loaded the fine-tuned adapter and tested the model using the same questions.
+- Compared both sets of responses to observe the differences after fine-tuning.
 
 ## 4. Results and Evidence
 
 The fine-tuning process completed successfully over 3 epochs and 27 training steps.
 
-The training loss decreased during training. The final reported training loss was approximately **2.81**.
+The model achieved the following results:
 
-The LoRA configuration resulted in approximately **0.45% trainable parameters**, reducing the number of parameters that needed to be updated.
+| Metric | Result |
+|---|---:|
+| Training epochs | 3 |
+| Training steps | 27 |
+| Final training loss | 2.8122 |
+| Trainable parameters | 0.4508% |
 
-The fine-tuned adapter was saved successfully in the `greenleaf_lora/final_adapter` folder.
+The LoRA configuration allowed the model to be adapted by updating only a small portion of its parameters.
+
+The fine-tuned adapter was successfully saved in the `greenleaf_lora/final_adapter` folder.
 
 ### Screenshots
 
@@ -101,7 +111,7 @@ The original model provided general answers, while the fine-tuned model showed s
 
 Both models also produced some incomplete responses because the maximum generation length was limited to 100 new tokens.
 
-One possible reason for these limitations is the small dataset containing only 36 question-and-answer pairs. The results showed that fine-tuning does not always guarantee better answers, especially when the training dataset is limited.
+One possible reason for these limitations is the small dataset containing only 36 question-and-answer pairs. This practical demonstrated that fine-tuning does not always guarantee better responses, particularly when the training dataset is limited.
 
 ## 6. Learning Outcomes
 
