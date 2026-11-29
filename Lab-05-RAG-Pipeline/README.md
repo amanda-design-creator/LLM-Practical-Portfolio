@@ -19,7 +19,7 @@ The main tasks were to:
 - Retrieve relevant information based on user questions.
 - Generate answers using the retrieved information.
 - Develop a Streamlit interface for interacting with the system.
-- Extend the system to support multiple PDF documents and test its responses.
+- Support multiple PDF documents and test the system using different questions.
 
 ## 3. Tasks and Implementation
 
@@ -63,7 +63,7 @@ The RAG pipeline retrieves information from ChromaDB based on the user's questio
 
 The system uses Llama 3.2 (3B) through Ollama to generate answers using the retrieved document content.
 
-The original pipeline was kept as `rag_pipeline_baseline.py`, while `rag_pipeline.py` contains the additional improvements made to the retrieval process.
+The original pipeline was kept as `rag_pipeline_baseline.py`, while `rag_pipeline.py` contains additional improvements made to the retrieval process.
 
 The improved pipeline includes:
 
@@ -110,19 +110,71 @@ The main results were:
 - Detected duplicate PDF uploads.
 - Rejected questions when relevant information was not available in the indexed documents.
 
-The following screenshots provide evidence of the implementation and testing:
+### 4.1 Application Testing
 
-| Screenshot | Description |
-|---|---|
-| `rag-large-llm-document-retrieval.png` | Question-answering using the Large Language Models document |
-| `handbook-answer.png` | Retrieving information from the Computing Award Handbook |
-| `assessment-brief-retrieval.png` | Retrieving assessment information |
-| `assessment-and-abstention.png` | Assessment-related answers and abstention behaviour |
-| `out-of-context-query.png` | Testing a question outside the uploaded documents |
-| `duplicate-document-detection.png` | Testing duplicate PDF detection |
-| `successful-document-ingestion.png` | Evidence of all three PDFs being indexed |
-| `qwen3-embedding-configuration.png` | Qwen3 embedding and ChromaDB configuration |
-| `llama-model-configuration.png` | Llama 3.2 and retrieval configuration |
+The following screenshots show the system answering questions using information from the uploaded documents.
+
+**1. RAG Document Question-Answering**
+
+This shows the system retrieving information from the Hands-On Large Language Models document and generating an answer.
+
+![RAG Document Retrieval](screenshots/rag-large-llm-document-retrieval.png)
+
+**2. Computing Award Handbook Retrieval**
+
+This demonstrates how the system retrieves information about career opportunities from the university handbook.
+
+![Handbook Answer](screenshots/handbook-answer.png)
+
+**3. Assessment Brief Retrieval**
+
+This shows the system answering questions about the PUSL3123 assessment requirements.
+
+![Assessment Brief Retrieval](screenshots/assessment-brief-retrieval.png)
+
+### 4.2 Additional Testing
+
+These screenshots demonstrate how the system handles questions that are not covered by the uploaded documents and checks for duplicate uploads.
+
+**4. Out-of-Context Question Testing**
+
+The system was asked about the average salary of a Data Scientist in Sri Lanka in 2027. Since the information was not available in the uploaded documents, the system correctly abstained from answering.
+
+![Out of Context Query](screenshots/out-of-context-query.png)
+
+**5. Assessment and Abstention Testing**
+
+This demonstrates the system's ability to answer assessment-related questions and avoid providing unsupported answers.
+
+![Assessment and Abstention](screenshots/assessment-and-abstention.png)
+
+**6. Duplicate Document Detection**
+
+The same PDF was uploaded again to check whether the system could identify an already indexed document.
+
+![Duplicate Document Detection](screenshots/duplicate-document-detection.png)
+
+### 4.3 Technical Implementation
+
+The following screenshots show the main configurations and document ingestion results.
+
+**7. Successful Document Ingestion**
+
+All three PDF documents were successfully indexed, producing 974 document chunks in total.
+
+![Successful Document Ingestion](screenshots/successful-document-ingestion.png)
+
+**8. Qwen3 Embedding and ChromaDB Configuration**
+
+This shows the embedding model used to convert document text into vectors and the ChromaDB configuration used to store them.
+
+![Qwen3 Embedding Configuration](screenshots/qwen3-embedding-configuration.png)
+
+**9. Llama 3.2 and Retrieval Configuration**
+
+This shows the language model configuration, CrossEncoder reranker and retrieval settings used in the improved pipeline.
+
+![Llama Model Configuration](screenshots/llama-model-configuration.png)
 
 ## 5. Observations
 
