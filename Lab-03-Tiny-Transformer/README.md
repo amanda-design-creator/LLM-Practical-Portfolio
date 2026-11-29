@@ -2,14 +2,16 @@
 
 ## 1. Laboratory Session
 
-**Lab:** 03 – Developing a Tiny Transformer Language Model  
-**Topic:** Building and training a small Transformer model using PyTorch.
+Laboratory: Developing a Tiny Transformer Language Model
+Module: PUSL3205 – Large Language Models and Generative AI
+Tools and Technologies: Python, PyTorch, Jupyter Notebook and Gradio
+Dataset: TinyStories (Hugging Face)
 
 ## 2. Objective
 
-The aim of this lab was to understand how a Transformer language model works by building and training a small model using the TinyStories dataset.
+The objective of this practical was to understand how Transformer language models work by building and training a small character-level model using the TinyStories dataset.
 
-The main goal was to train the model to predict the next character in a sequence and use it to generate new stories from a given prompt.
+The main goal was to train the model to predict the next character in a sequence and generate new stories from user-provided prompts.
 
 ## 3. Tasks and Implementation
 
@@ -17,27 +19,19 @@ The practical was completed using Python and PyTorch in a Jupyter Notebook.
 
 The following tasks were carried out:
 
-- **Dataset Loading:** Used the TinyStories dataset from Hugging Face (`roneneldan/TinyStories`). A total of 10,000 stories were selected and divided into 9,000 training stories and 1,000 validation stories.
-
-- **Data Preprocessing:** Prepared the text data for training by creating a character vocabulary and converting characters into numerical IDs that the model could understand.
-
-- **Transformer Model:** Built a small character-level Transformer model with token embeddings, positional embeddings, self-attention and feed-forward layers.
-
-- **Model Training:** Trained the model using 15 epochs and monitored the training and validation loss after each epoch.
-
-- **Training Visualisation:** Plotted the training and validation loss to observe how the model improved during training.
-
-- **Model Evaluation:** Evaluated the model using validation loss and perplexity to check how well it predicted the next character.
-
-- **Story Generation:** Used different prompts and temperature settings to generate new text using the trained model.
-
-- **Model Saving:** Saved the trained model, its configuration and character vocabulary so that it could be used again without training from the beginning.
-
-- **Gradio Interface:** Created a simple chat interface using Gradio where a user can enter a prompt and receive a generated story.
+- **Dataset Loading:** Used the TinyStories dataset from Hugging Face (`roneneldan/TinyStories`). A total of 10,000 stories were selected, with 9,000 used for training and 1,000 for validation.
+- **Data Preprocessing:** Created a character vocabulary and converted text characters into numerical IDs for model training.
+- **Transformer Model:** Built a character-level Transformer using token embeddings, positional embeddings, self-attention and feed-forward layers.
+- **Model Training:** Trained the model for 15 epochs and monitored training and validation loss.
+- **Training Visualisation:** Plotted training and validation loss to observe the model's learning progress.
+- **Model Evaluation:** Evaluated the model using validation loss and perplexity.
+- **Story Generation:** Generated text using different prompts and temperature settings.
+- **Model Saving:** Saved the trained model, configuration and character vocabulary for future use.
+- **Gradio Interface:** Created a simple interface using Gradio to allow users to enter prompts and generate stories.
 
 ## 4. Results and Evidence
 
-The following screenshots show the main tasks and results from the practical.
+The following screenshots demonstrate the main stages and results of the practical.
 
 ### Dataset and Preprocessing
 
@@ -55,24 +49,24 @@ The following screenshots show the main tasks and results from the practical.
 
 ![Model Training](results/03-model-training.png)
 
-**Training and validation loss graph**
+**Training and validation loss**
 
 ![Training Loss Curve](results/04-training-loss-curve.png)
 
 ### Model Evaluation
 
-After training for 15 epochs, the model achieved the following results:
+After 15 epochs of training, the model achieved the following results:
 
 | Evaluation Metric | Result |
 |---|---:|
 | Final training loss | 1.5118 |
 | Final epoch validation loss | 1.4001 |
-| Validation loss (evaluation) | 1.4075 |
+| Validation loss (separate evaluation) | 1.4075 |
 | Validation perplexity | 4.09 |
 
 ![Model Evaluation](results/05-model-evaluation.png)
 
-The evaluation loss is slightly different from the final epoch validation loss because it was calculated separately using 20 randomly sampled validation batches.
+The separately calculated validation loss differs slightly from the final epoch validation loss because it was evaluated using 20 randomly sampled validation batches.
 
 ### Transformer Configuration Experiment
 
@@ -88,25 +82,25 @@ Different numbers of Transformer layers and attention heads were tested to compa
 
 ### Story Generation and Gradio Interface
 
-The trained model was used to generate stories from user-provided prompts. A simple Gradio interface was also created to make it easier to interact with the model.
+The trained model generated stories from user-provided prompts. A Gradio interface was also created to make testing the model easier.
 
 ![Gradio Chat Interface](results/07-gradio-chat-interface.png)
 
 ## 5. Observations
 
-- The training and validation loss generally decreased during the 15 epochs, showing that the model was learning patterns from the dataset.
-- The final evaluation produced a validation loss of 1.4075 and a perplexity of 4.09.
-- Changing the number of Transformer layers and attention heads affected the validation loss, although the differences between the tested configurations were small.
-- The model was able to generate text based on the prompts provided. However, the generated stories were not always grammatically correct or meaningful.
-- Lowering the temperature changed the generated text, but it did not completely solve the problem of unclear or repeated sentences.
-- The Gradio interface provided a simple way to test the model without directly running the generation function in a notebook cell.
+- Training and validation loss generally decreased during the 15 epochs, indicating that the model was learning patterns from the dataset.
+- The model achieved a separate evaluation validation loss of 1.4075 and a perplexity of 4.09.
+- Changing the number of Transformer layers and attention heads affected validation loss, although the differences between the tested configurations were small.
+- The model generated text based on the provided prompts, but the stories were not always grammatically correct or meaningful.
+- Lowering the temperature changed the generated text but did not completely solve issues with repetition and unclear sentences.
+- The Gradio interface provided a convenient way to interact with the trained model.
 
 ## 6. Learning Outcomes
 
-Through this practical, I gained a better understanding of how Transformer language models work and how they can be built using PyTorch.
+Through this practical, I gained a better understanding of how Transformer language models work and how they can be implemented using PyTorch.
 
-I learned how to prepare text data for a character-level language model, build a Transformer architecture, train it using a dataset and evaluate its performance using validation loss and perplexity.
+I learned how to prepare text data for a character-level language model, build a Transformer architecture, train and evaluate the model, and interpret results using validation loss and perplexity.
 
-I also learned how to visualise training results, experiment with different model settings, save a trained model and use Gradio to create a simple interface for text generation.
+I also gained experience in visualising training results, experimenting with model configurations, saving a trained model and creating a simple text-generation interface using Gradio.
 
-Overall, this practical helped me understand the basic process of building and training a language model, as well as some of the limitations of smaller models when generating meaningful text.
+Overall, this practical helped me understand the process of building a small language model and the limitations of smaller models when generating meaningful text.
