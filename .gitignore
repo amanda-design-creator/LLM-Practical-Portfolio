@@ -18,3 +18,5 @@ Thumbs.db
 Lab-04-Fine-Tune/notebooks/greenleaf_lora/checkpoint-*/
 
 rag_env/
+# RAG vector database
+Lab-05-RAG-Pipeline/chroma_db/
