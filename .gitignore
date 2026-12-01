@@ -6,6 +6,8 @@ venv/
 # Python cache files
 __pycache__/
 *.pyc
+# SQLite databases
+*.db
 
 # Jupyter temporary files
 .ipynb_checkpoints/
@@ -20,3 +22,8 @@ Lab-04-Fine-Tune/notebooks/greenleaf_lora/checkpoint-*/
 rag_env/
 # RAG vector database
 Lab-05-RAG-Pipeline/chroma_db/
+
+credentials.json
+token.json
+.env
+
