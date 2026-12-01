@@ -1,14 +1,18 @@
 # Lab 06 – Building a Tool-Using AI Agent with Ollama
 
-## Part A – Building an AI Agent with Multiple Tools
+This laboratory focuses on developing AI agents capable of interacting with external tools to perform tasks beyond generating text-based responses. The practical work progresses through four parts, introducing tool usage, persistent memory, Retrieval-Augmented Generation (RAG), and external API integration.
 
-### 1. Laboratory Session
+---
+
+# Part A – Building an AI Agent with Multiple Tools
+
+## 1. Laboratory Session
 
 This laboratory session focused on building an AI agent that can use external tools to perform different tasks. Instead of only generating text-based responses, the agent can identify the user's request, select a suitable tool and execute it to obtain the required result.
 
 I started by creating a basic calculator agent using Ollama and LangChain. I then extended it by adding five additional tools to allow the agent to perform different tasks on the computer.
 
-### 2. Objective
+## 2. Objective
 
 The main objective of this task was to understand how an AI agent can interact with external tools and use them to complete tasks.
 
@@ -21,7 +25,7 @@ The specific objectives were:
 - Allow the agent to perform calculations and other computer-related tasks.
 - Test the agent using different user requests.
 
-### 3. Tasks and Implementation
+## 3. Tasks and Implementation
 
 **Task 1 – Set Up the Language Model**
 
@@ -59,7 +63,7 @@ When a user enters a request, the model decides whether a tool is required. If a
 
 Finally, I created a simple terminal-based conversation interface where users can enter requests and interact with the agent. The conversation continues until the user enters `exit`.
 
-### 4. Results and Evidence
+## 4. Results and Evidence
 
 I tested the agent using different requests to check whether it could select and execute the correct tools.
 
@@ -82,20 +86,23 @@ Screenshots showing the implementation and testing results are available in:
 
 These include evidence of the Ollama model setup, Python imports, LLM initialisation, tool implementations, tool registration, agent execution loop, conversation interface and testing results for all six tools.
 
-### 5. Observations
+## 5. Observations
+
 During the testing, I observed that the agent was able to select different tools based on the user's requests. The calculator, Notepad, file search and file creation tools performed their tasks successfully.
 
 I also noticed that the language model does not directly execute the requested actions. Instead, it selects the appropriate tool, and the Python application executes the function and returns the result.
 
-### 6. Learning Outcomes
+## 6. Learning Outcomes
+
 Through this task, I learned how to create an AI agent that can interact with external tools using LangChain and Ollama.
 
 I gained practical experience in creating Python functions as tools, registering them with a language model and implementing an execution loop to handle tool calls.
 
 I also improved my understanding of how AI agents combine language models with external functions to perform tasks beyond generating text-based responses.
 
+---
 
-## Part B – Giving the AI Agent Memory
+# Part B – Giving the AI Agent Memory
 
 ## 1. Laboratory Session
 
@@ -191,13 +198,17 @@ I also improved my understanding of how LangChain tools work together with a lan
 
 Overall, this task helped me understand the importance of persistent memory in AI agents and how external databases can be used to make interactions more meaningful.
 
-## Part C – AI Agent with RAG, Memory and Calculator
+---
+
+# Part C – AI Agent with RAG, Memory and Calculator
 
 ## 1. Laboratory Session
 
 This laboratory session focused on developing an AI agent with multiple tools, including RAG, memory and a calculator. In Part B, I extended the agent by adding a memory system that allowed it to store and retrieve user information. However, its capabilities were still limited to memory retrieval and basic calculations.
 
-In this part, I further extended the agent by integrating the existing RAG pipeline from Lab 5. This allowed the agent to answer questions using university documents while also retaining its calculator and memory search capabilities.
+In this part, I further extended the agent by integrating an adapted version of the RAG pipeline developed from Lab 5. This allowed the agent to answer questions using university documents while also retaining its calculator and memory search capabilities.
+
+The RAG implementation was adapted separately for Lab 06 to support its integration with the AI agent while preserving the original Lab 05 implementation.
 
 ## 2. Objective
 
@@ -211,7 +222,11 @@ The main aim was to understand how an AI agent can use multiple tools to provide
 
 I created the agent using LangChain and connected it to the Qwen 2.5 (1.5B) model through Ollama. The required libraries and configurations were added to the Python file.
 
-The agent was connected to the existing Lab 5 RAG pipeline and the SQLite database created in Part B. This allowed me to reuse the previous work rather than building a completely new retrieval system.
+The agent was designed to combine three main capabilities: mathematical calculations, memory retrieval and university knowledge retrieval.
+
+For the RAG functionality, I used the Lab 5 implementation as the foundation and developed a separate adapted version for Lab 06. This allowed me to integrate the retrieval functionality into the agent while making the necessary changes to support the Part C implementation.
+
+The agent was also connected to the SQLite database created in Part B, allowing it to reuse previously stored user information.
 
 ### 3.2 Calculator Tool
 
@@ -229,11 +244,22 @@ The retrieved results include the category, stored information and date and time
 
 ### 3.4 University Knowledge Search Tool (RAG)
 
-I integrated the RAG pipeline developed in Lab 5 into the agent using the `ask_university()` function.
+I integrated the adapted Hybrid RAG implementation developed for Lab 06 using the `ask_university()` function.
 
-When a user asks a question about university documents, lecture notes or other indexed materials, the agent uses this tool to search the knowledge base.
+The original RAG pipeline from Lab 5 provided the foundation for this implementation. However, the original code required modifications to work correctly with the Lab 06 AI agent. Therefore, I developed a separate supporting Python file named `rag_pipeline_lab06.py`, which contains the adapted Hybrid RAG functionality.
 
-The tool returns the generated answer along with the relevant document names and page numbers when available. This allows users to check where the information came from.
+The adapted implementation combines multiple retrieval techniques:
+
+- **Semantic Search:** Retrieves documents based on their contextual meaning using ChromaDB.
+- **BM25 Keyword Search:** Retrieves documents based on keyword relevance.
+- **Reciprocal Rank Fusion (RRF):** Combines the results from semantic and keyword retrieval.
+- **Cross-Encoder Reranking:** Reorders retrieved documents based on their relevance to the user's question.
+
+After retrieval and reranking, the most relevant document chunks are passed to the Qwen language model to generate a response grounded in the university documents.
+
+The implementation also includes duplicate document removal, evidence-first answering and source tracking. Where available, the generated response includes the source document name and page number.
+
+The `ask_university()` function is registered as a tool within the Lab 06 agent. This allows users to ask questions about university documents through the same interface used for calculations and memory retrieval.
 
 ### 3.5 Tool Registration and Agent Configuration
 
@@ -251,6 +277,26 @@ The function supports both normal text questions and lists of LangChain message 
 
 The agent also handles invalid inputs, tool execution errors and maximum execution steps.
 
+### 3.7 Supporting RAG Implementation and Lab 05 Connection
+
+The adapted Hybrid RAG implementation is maintained in:
+
+`../Lab-05-RAG-Pipeline/rag_pipeline_lab06.py`
+
+Although this file is located inside the Lab 05 folder, it was specifically developed to support the RAG functionality required for Lab 06 Part C.
+
+The original Lab 05 RAG implementation was retained separately to preserve the work completed for that laboratory. The additional file contains the adapted implementation used by the Lab 06 agent.
+
+This separation allows the original RAG pipeline and the Lab 06-specific implementation to be maintained independently.
+
+The adapted implementation also imports `get_vectorstore()` from the Lab 05 `ingest.py` module. This allows it to access the existing vector store and indexed university documents.
+
+The relationship between the implementations is therefore:
+
+- **Lab 05 RAG Pipeline:** Provides the original retrieval pipeline and document ingestion functionality.
+- **`rag_pipeline_lab06.py`:** Contains the adapted Hybrid RAG implementation used by Lab 06.
+- **`part_c_rag_agent.py`:** Integrates the adapted RAG functionality with the calculator and memory tools to create the Part C AI agent.
+
 ## 4. Results and Evidence
 
 The agent was tested using different types of questions to check whether the tools were working correctly.
@@ -259,11 +305,11 @@ The following tests were completed successfully:
 
 | Test | Input / Action | Result |
 |---|---|---|
-| Agent interface | Started the Part C agent | Agent loaded successfully |
-| Calculator | What is 25 multiplied by 4? | Returned 100 |
-| Memory search | What is my name? | Retrieved the previously stored name from SQLite |
-| RAG retrieval | Asked about the three main application areas in *Hands-On Large Language Models* | Returned the correct three application areas |
-| Source retrieval | Checked the RAG response | Returned the document name and page number |
+| Agent Interface | Started the Part C agent. | Agent loaded successfully. |
+| Calculator | What is 25 multiplied by 4? | Returned 100. |
+| Memory Search | What is my name? | Retrieved the previously stored name from SQLite. |
+| RAG Retrieval | Asked about the three main application areas in *Hands-On Large Language Models*. | Returned the correct three application areas. |
+| Source Retrieval | Checked the RAG response. | Returned the document name and page number. |
 
 ### Screenshots
 
@@ -272,6 +318,7 @@ The screenshots for this practical are available in:
 `screenshots/Part-C/`
 
 **Execution screenshots:**
+
 - `01-agent-interface.png`
 - `02-calculator.png`
 - `03-memory.png`
@@ -279,6 +326,7 @@ The screenshots for this practical are available in:
 - `04b-rag-answer-sources.png`
 
 **Code implementation screenshots:**
+
 - `05a-code-imports.png`
 - `05b-code-project-configuration.png`
 - `05c-code-llm-configuration.png`
@@ -318,10 +366,13 @@ Through this practical, I gained experience in:
 - Understanding how tool registration and tool calling work.
 - Using system prompts and keyword-based routing to guide agent behaviour.
 - Handling tool outputs, errors and source information.
+- Adapting an existing RAG implementation to support a separate AI agent application.
 
 Overall, this practical helped me understand how different components, such as language models, databases, retrieval systems and external tools, can work together to create a more capable AI agent.
 
-## Part D – AI Agent with Google Calendar Tools
+---
+
+# Part D – AI Agent with Google Calendar Tools
 
 ## 1. Laboratory Session
 
@@ -330,7 +381,6 @@ This part focused on extending the AI agent by connecting it to Google Calendar.
 For this implementation, I used the Google Calendar API with OAuth 2.0 authentication. The agent was developed using Python, LangChain and the Qwen 2.5 (1.5B) model through Ollama.
 
 The completed assistant can check today's schedule, retrieve events for a specific date (including tomorrow) and create new events in the user's primary Google Calendar.
-
 
 ## 2. Objective
 
@@ -347,7 +397,6 @@ The specific objectives were:
 - Register the calendar tools with the language model using LangChain.
 - Implement conversation history to maintain context during interactions.
 - Test the agent using different calendar-related requests.
-
 
 ## 3. Tasks and Implementation
 
@@ -450,7 +499,6 @@ The result is then passed back to the language model so that it can generate a r
 
 Finally, I created a terminal-based interface that allows users to interact with the calendar assistant. Users can enter calendar requests and continue the conversation until they type `exit` to close the application.
 
-
 ## 4. Results and Evidence
 
 After completing the implementation, I tested the agent using different calendar-related requests to verify that the tools and Google Calendar integration were working correctly.
@@ -493,7 +541,6 @@ The screenshots include:
 - Successful event creation and verification.
 - Actual Google Calendar view showing the created event.
 
-
 ## 5. Observations
 
 During testing, I observed that the agent was able to retrieve actual calendar information from Google Calendar instead of relying only on responses generated by the language model.
@@ -504,10 +551,9 @@ The event creation functionality was also successful. After receiving the requir
 
 Another important observation was the use of the Asia/Colombo timezone. This was necessary to ensure that event dates and times were interpreted correctly according to the local timezone.
 
-I also observed that conversation history helps the agent maintain context during an interaction. For example, users can provide event details through follow-up messages rather than entering all the information in a single request.
+I also observed that conversation history helps the agent maintain context during an interaction. For example, users can provide event details through follow-up messages rather than entering all of the information in a single request.
 
-One limitation of the current implementation is that the available tools mainly focus on retrieving schedules and creating new events. Functionality for updating or deleting existing calendar events has not been implemented.
-
+One limitation of the current implementation is that the available tools mainly focus on retrieving schedules and creating new calendar events. Functionality for updating or deleting existing calendar events has not been implemented.
 
 ## 6. Learning Outcomes
 
@@ -520,3 +566,4 @@ I also gained practical experience in developing LangChain tools that interact w
 In addition, I improved my understanding of how an LLM can select and execute external tools based on natural-language requests. Implementing conversation history and handling tool responses also helped me understand how an AI agent manages multiple interactions and tool executions.
 
 Overall, this practical helped me understand how language models can be combined with external APIs and Python functions to build AI agents that can perform real-world tasks rather than simply generate text-based responses.
+
