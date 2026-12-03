@@ -41,6 +41,49 @@ The main libraries and tools used were:
 | PyMuPDF | Processing PDF documents |
 | Streamlit | Building the user interface |
 
+### Running the Application on Another Computer
+
+The application requires Python, Ollama and the necessary language and embedding models to be installed before execution.
+
+**Prerequisites**
+
+- Python installed.
+- Ollama installed and running.
+- Required Ollama models downloaded:
+  - `llama3.2:3b`
+  - `qwen3-embedding:0.6b`
+
+**Installation and Execution**
+
+1. Clone or download the project repository.
+2. Navigate to the Lab 05 project directory.
+3. Create and activate a Python virtual environment.
+4. Install the required dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Download the required Ollama models:
+
+   ```bash
+   ollama pull llama3.2:3b
+   ollama pull qwen3-embedding:0.6b
+   ```
+
+6. Ensure Ollama is running.
+7. Launch the Streamlit application:
+
+   ```bash
+   streamlit run app.py
+   ```
+
+8. Open the local URL displayed in the terminal.
+
+**Hardware Considerations**
+
+The application uses locally hosted language and embedding models. Its execution and response-generation performance depend on the available system memory and computational resources. Sufficient available RAM is required to initialise the language model successfully.
+
 ### 3.2 Document Processing and Ingestion
 
 The system uses PDF documents as its knowledge source. When a PDF is uploaded, its text is extracted and divided into smaller chunks using LangChain's text splitter.
@@ -82,6 +125,7 @@ A Streamlit interface was used to allow users to interact with the RAG system.
 The application allows users to upload PDF documents and ask questions about their contents. It displays the generated answers along with the relevant source documents.
 
 The application was tested with multiple PDFs to check whether it could retrieve information from different documents.
+
 
 ### 3.5 Testing and Evaluation
 
